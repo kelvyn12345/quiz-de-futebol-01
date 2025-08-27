@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Futebol</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Quiz de Futebol</h1>
+        <form id="quiz-form">
+            <div class="question">
+                <p>1. Qual país sediou a Copa do Mundo de 2014?</p>
+                <input type="radio" id="q1a" name="q1" value="a">
+                <label for="q1a">Alemanha</label><br>
+                <input type="radio" id="q1b" name="q1" value="b">
+                <label for="q1b">Brasil</label><br>
+                <input type="radio" id="q1c" name="q1" value="c">
+                <label for="q1c">África do Sul</label><br>
+            </div>
+
+            <div class="question">
+                <p>2. Quem é o maior artilheiro da história das Copas do Mundo?</p>
+                <input type="radio" id="q2a" name="q2" value="a">
+                <label for="q2a">Pelé</label><br>
+                <input type="radio" id="q2b" name="q2" value="b">
+                <label for="q2b">Miroslav Klose</label><br>
+                <input type="radio" id="q2c" name="q2" value="c">
+                <label for="q2c">Ronaldo Nazário</label><br>
+            </div>
+
+            <div class="question">
+                <p>3. Qual clube europeu tem mais títulos da Liga dos Campeões?</p>
+                <input type="radio" id="q3a" name="q3" value="a">
+                <label for="q3a">Barcelona</label><br>
+                <input type="radio" id="q3b" name="q3" value="b">
+                <label for="q3b">Real Madrid</label><br>
+                <input type="radio" id="q3c" name="q3" value="c">
+                <label for="q3c">Bayern de Munique</label><br>
+            </div>
+
+            <button type="submit">Ver Resultado</button>
+        </form>
+
+        <div id="result"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.quiz-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 600px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.question {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+
+.question p {
+    font-weight: bold;
+    color: #555;
+}
+
+label {
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+#result {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.correct {
+    color: green;
+}
+
+.incorrect {
+    color: red;
+}
+document.getElementById('quiz-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const answers = {
+        q1: 'b', // Brasil
+        q2: 'b', // Miroslav Klose
+        q3: 'b'  // Real Madrid
+    };
+
+    let score = 0;
+    const form = event.target;
+    const resultDiv = document.getElementById('result');
+    
+    // Limpa o resultado anterior
+    resultDiv.innerHTML = '';
+
+    // Pergunta 1
+    const q1Answer = form.elements['q1'].value;
+    if (q1Answer === answers.q1) {
+        score++;
+    }
+
+    // Pergunta 2
+    const q2Answer = form.elements['q2'].value;
+    if (q2Answer === answers.q2) {
+        score++;
+    }
+
+    // Pergunta 3
+    const q3Answer = form.elements['q3'].value;
+    if (q3Answer === answers.q3) {
+        score++;
+    }
+
+    // Exibe o resultado final
+    const totalQuestions = Object.keys(answers).length;
+    let message = `Você acertou ${score} de ${totalQuestions} perguntas.`;
+
+    if (score === totalQuestions) {
+        resultDiv.innerHTML = `<span class="correct">${message} Parabéns, você é um craque!</span>`;
+    } else {
+        resultDiv.innerHTML = `<span class="incorrect">${message} Tente novamente!</span>`;
+    }
+});
+  
